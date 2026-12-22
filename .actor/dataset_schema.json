@@ -1,0 +1,164 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "videoId": {
+        "type": "string",
+        "description": "YouTube video ID"
+      },
+      "url": {
+        "type": "string",
+        "description": "Canonical YouTube Shorts URL"
+      },
+      "title": {
+        "type": "string",
+        "description": "Short title"
+      },
+      "channelName": {
+        "type": "string",
+        "description": "Channel display name"
+      },
+      "channelHandle": {
+        "type": "string",
+        "description": "Channel @handle"
+      },
+      "views": {
+        "type": "integer",
+        "description": "Total view count"
+      },
+      "likes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Total like count"
+      },
+      "durationSeconds": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Video duration in seconds"
+      },
+      "uploadDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Upload date (YYYY-MM-DD)"
+      },
+      "daysSinceUpload": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Days elapsed since upload (min 1)"
+      },
+      "viewsPerDay": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Average views per day since upload"
+      },
+      "channelMedianViews": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Median views across scraped Shorts for this source"
+      },
+      "breakoutMultiplier": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "views / channelMedianViews (rounded to 2 decimals)"
+      },
+      "isBreakout": {
+        "type": "boolean",
+        "description": "True if breakoutMultiplier >= breakoutThreshold"
+      },
+      "openingHookText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First ~15s of spoken captions, cleaned of timestamps"
+      },
+      "sourceType": {
+        "type": "string",
+        "description": "channel or search"
+      },
+      "sourceInput": {
+        "type": "string",
+        "description": "Original input channel or query"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Shorts Breakout & Hook Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "channelHandle",
+          "views",
+          "likes",
+          "viewsPerDay",
+          "channelMedianViews",
+          "breakoutMultiplier",
+          "isBreakout",
+          "openingHookText",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "channelHandle": {
+            "label": "Channel",
+            "format": "text"
+          },
+          "views": {
+            "label": "Views",
+            "format": "number"
+          },
+          "likes": {
+            "label": "Likes",
+            "format": "number"
+          },
+          "viewsPerDay": {
+            "label": "Views/Day",
+            "format": "number"
+          },
+          "channelMedianViews": {
+            "label": "Median Views",
+            "format": "number"
+          },
+          "breakoutMultiplier": {
+            "label": "Breakout x",
+            "format": "number"
+          },
+          "isBreakout": {
+            "label": "Breakout?",
+            "format": "boolean"
+          },
+          "openingHookText": {
+            "label": "Opening Hook (15s)",
+            "format": "text"
+          },
+          "url": {
+            "label": "Short URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

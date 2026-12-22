@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-shorts-hook-scraper",
+  "title": "YouTube Shorts Hook & Breakout Video Scraper",
+  "description": "Extract YouTube Shorts metadata, channel median view benchmarks, breakout multipliers, and opening 15-second spoken hooks without a YouTube Data API key.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

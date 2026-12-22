@@ -1,0 +1,79 @@
+{
+  "title": "YouTube Shorts Hook & Breakout Video Scraper Input",
+  "description": "Provide YouTube channel handles/URLs and/or search keywords to scrape Shorts metadata, detect breakout outliers, and extract opening spoken hooks.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "channelUrls": {
+      "title": "Channel Handles or URLs",
+      "type": "array",
+      "description": "YouTube channel handles (e.g. @veritasium) or channel/Shorts URLs (e.g. https://www.youtube.com/@mkbhd/shorts).",
+      "editor": "stringList",
+      "prefill": [
+        "@veritasium"
+      ],
+      "default": []
+    },
+    "searchQueries": {
+      "title": "Search Keywords",
+      "type": "array",
+      "description": "Optional YouTube search keywords to discover Shorts in a niche (e.g. 'ai tools shorts', 'travel hacks').",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxShortsPerSource": {
+      "title": "Max Shorts per Channel / Query",
+      "type": "integer",
+      "description": "Maximum number of Shorts to extract per channel or search query.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "extractHooks": {
+      "title": "Extract Opening Hook Transcript",
+      "type": "boolean",
+      "description": "When enabled, extracts the opening spoken hook from subtitles or auto-captions (cleanly stripped of timestamps).",
+      "default": true
+    },
+    "hookWindowSeconds": {
+      "title": "Hook Window (Seconds)",
+      "type": "integer",
+      "description": "Number of seconds from the start of the Short to include in openingHookText.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 60
+    },
+    "hookLanguages": {
+      "title": "Preferred Caption Languages",
+      "type": "array",
+      "description": "Ordered list of language codes to prefer when extracting captions.",
+      "editor": "stringList",
+      "default": [
+        "en-orig",
+        "en",
+        "en-US",
+        "en-GB"
+      ]
+    },
+    "breakoutThreshold": {
+      "title": "Breakout Multiplier Threshold",
+      "type": "number",
+      "description": "A Short is flagged as isBreakout=true when views / channelMedianViews >= this threshold (default 2.0x).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy settings. Recommended (especially Residential proxies) for high-volume runs and reliable YouTube caption downloads.",
+      "editor": "proxy",
+      "sectionCaption": "Proxy & Reliability",
+      "sectionDescription": "YouTube may rate-limit caption downloads from datacenter IPs. Enable Apify Proxy for reliable hook extraction at scale.",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": []
+}
