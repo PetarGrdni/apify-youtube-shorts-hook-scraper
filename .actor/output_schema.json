@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "YouTube Shorts Hook & Breakout Video Scraper Output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Scraped YouTube Shorts Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
