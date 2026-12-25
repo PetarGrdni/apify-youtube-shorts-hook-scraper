@@ -1,6 +1,6 @@
 # YouTube Shorts Hook & Breakout Video Scraper
 
-Find outlier YouTube Shorts and extract their opening 15-second spoken hooks—**without needing a YouTube Data API key**.
+Find outlier YouTube Shorts and extract their opening 15-second spoken hooks without needing a YouTube Data API key.
 
 Built for faceless Shorts creators, short-form video agencies, UGC marketers, and AI content pipelines that want to reverse-engineer what actually goes viral in any niche.
 
@@ -14,8 +14,8 @@ This Actor automatically:
 - **Scrapes Shorts metadata** from any YouTube channel handle/URL (`@veritasium`, `https://www.youtube.com/@mkbhd/shorts`) or niche search keywords.
 - **Calculates channel median views & `breakoutMultiplier`** (`views / channelMedianViews`) and flags winners with `isBreakout: true`.
 - **Computes velocity (`viewsPerDay`)** so you can spot fast-rising Shorts uploaded days ago.
-- **Extracts `openingHookText`** — the first ~15 seconds of spoken captions/auto-captions, cleanly stripped of timestamps and VTT tags.
-- **No YouTube Data API quota limits** — powered by `yt-dlp` with `youtube-transcript-api` fallback and native Apify Proxy support.
+- **Extracts `openingHookText`** - the first ~15 seconds of spoken captions/auto-captions, cleanly stripped of timestamps and VTT tags.
+- **No YouTube Data API quota limits** - powered by `yt-dlp` with `youtube-transcript-api` fallback and native Apify Proxy support.
 
 ---
 
@@ -76,17 +76,24 @@ Each dataset item represents one YouTube Short, sorted with breakout winners fir
 
 ## Use Cases
 
-- **Faceless Shorts & TikTok Creators:** Scrape 10 competitor channels weekly, filter `isBreakout: true`, and study the exact opening 15-second hooks that beat each channel's median by 2x–10x.
+- **Faceless Shorts & TikTok Creators:** Scrape 10 competitor channels weekly, filter `isBreakout: true`, and study the exact opening 15-second hooks that beat each channel's median by 2x-10x.
 - **Short-Form & UGC Agencies:** Build automated client research sheets (Google Sheets / Airtable / Make.com / n8n) with fresh breakout concepts every Monday.
 - **AI Script Generation Pipelines:** Feed `title` + `openingHookText` + `breakoutMultiplier` directly into an LLM to generate niche-adapted scripts modeled on proven viral hooks.
 - **Brand & Trend Monitoring:** Track `searchQueries` in your category and sort by `viewsPerDay` to catch emerging trends early.
 
 ---
 
-## Suggested Apify Store Pricing (Pay-Per-Event / Pay-Per-Result)
+## Pricing
 
-- **Pay-Per-Result:** `$2.50 per 1,000 Shorts` (`$0.0025 / Short`), or **Pay-Per-Event** on the `short-scraped` event (`$0.003 / Short`) with a free tier of 50 Shorts/month so buyers can test on their own channels before subscribing.
-- Estimated Apify platform compute cost is well under `$0.15 per 1,000 Shorts`, leaving strong unit margins under Apify's 80/20 creator revenue share.
+Pay only for the Shorts returned in your dataset: **$2.50 per 1,000 results** (`$0.0025` per Short), with clean JSON/CSV export and Apify MCP server compatibility.
+
+---
+
+## Turn Winning Hooks Into Published Shorts
+
+Once you extract breakout hooks with this Actor, you can render 9:16 vertical videos locally with FFmpeg and auto-publish to YouTube Shorts, TikTok, X, and Telegram (with auto-pinned first comments and zero monthly cloud rendering fees) using [ShortsBot](https://petargrdni.github.io/shortsbot/).
+
+Instead of another monthly subscription, ShortsBot is available as a one-time [Founding Lifetime license on Gumroad](https://cryptomancer114.gumroad.com/l/jdzfuh) (limited to the first 25 buyers).
 
 ---
 
